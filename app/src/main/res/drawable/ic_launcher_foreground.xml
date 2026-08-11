@@ -4,7 +4,41 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- White rounded speech bubble -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,24 L64,54 L74,24 L82,24 L68,64 L60,64 L54,46 L48,64 L40,64 L26,24 L34,24 L44,54 Z" />
+        android:pathData="M42,24 H66 A16,16 0 0 1 82,40 V52 A16,16 0 0 1 66,68 H42 A16,16 0 0 1 26,52 V40 A16,16 0 0 1 42,24 Z" />
+    <!-- Bubble tail -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,74 L44,68 L30,68 Z" />
+
+    <!-- Translate double-arrow (top points right) -->
+    <path
+        android:strokeColor="#5B5BD6"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48,43 L62,43" />
+    <path
+        android:strokeColor="#5B5BD6"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M56,37 L62,43 L56,49" />
+
+    <!-- Translate double-arrow (bottom points left) -->
+    <path
+        android:strokeColor="#5B5BD6"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M60,55 L46,55" />
+    <path
+        android:strokeColor="#5B5BD6"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52,49 L46,55 L52,61" />
 </vector>

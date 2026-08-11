@@ -36,9 +36,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.wordtranslator.app.ui.theme.Indigo
-import com.wordtranslator.app.ui.theme.IndigoContainer
-import com.wordtranslator.app.ui.theme.Teal
-import com.wordtranslator.app.ui.theme.TealContainer
 import com.wordtranslator.app.viewmodel.WordViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,7 +74,11 @@ fun NotificationSettingsScreen(viewModel: WordViewModel) {
                         .padding(18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconCircle(icon = Icons.Default.NotificationsActive, container = IndigoContainer, tint = Indigo)
+                    IconCircle(
+                        icon = Icons.Default.NotificationsActive,
+                        container = MaterialTheme.colorScheme.primaryContainer,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -112,7 +113,9 @@ fun NotificationSettingsScreen(viewModel: WordViewModel) {
 
             Card(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = TealContainer),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                ),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
@@ -121,7 +124,11 @@ fun NotificationSettingsScreen(viewModel: WordViewModel) {
                         .padding(18.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    IconCircle(icon = Icons.Default.Tune, container = TealContainer, tint = Teal)
+                    IconCircle(
+                        icon = Icons.Default.Tune,
+                        container = MaterialTheme.colorScheme.secondaryContainer,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer
+                    )
                     Column(
                         modifier = Modifier
                             .weight(1f)

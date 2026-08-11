@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import java.util.Calendar
 
 private val Context.wordReminderDataStore by preferencesDataStore(name = "word_reminders")
 
@@ -51,6 +52,13 @@ class WordReminderStore(private val context: Context) {
 
     suspend fun setEnabled(word: String, enabled: Boolean) {
         context.wordReminderDataStore.edit { prefs ->
+            val isNew = word !in prefs[WordsKey].orEmpty()
+            prefs[WordsKey] = prefs[WordsKey].orEmpty() + word
+            if (isNew) {
+                val now = Calendar.getInstance()
+                prefs[hourKey(word)] = now.get(Calendar.HOUR_OF_DAY)
+                prefs[minuteKey(word)] = now.get(Calendar.MINUTE)
+            }
             prefs[enabledKey(word)] = enabled
         }
     }

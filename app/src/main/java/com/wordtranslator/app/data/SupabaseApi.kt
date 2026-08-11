@@ -6,7 +6,6 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.POST
-import retrofit2.http.Path
 import retrofit2.http.Query
 
 /**
@@ -34,9 +33,9 @@ interface SupabaseApi {
         @Query("order") order: String = "created_at.desc"
     ): Response<List<WordEntry>>
 
-    @DELETE("words/{id}")
+    @DELETE("words")
     suspend fun deleteWord(
-        @Path("id") id: Long,
+        @Query("id") idFilter: String, // e.g. "eq.5"
         @Header("Prefer") prefer: String = "return=minimal"
     ): Response<Unit>
 }

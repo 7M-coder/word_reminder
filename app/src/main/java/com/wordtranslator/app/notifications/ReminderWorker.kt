@@ -65,7 +65,7 @@ class ReminderWorker(
         )
 
         val notification = NotificationCompat.Builder(context, WordTranslatorApp.REMINDER_CHANNEL_ID)
-            .setSmallIcon(R.drawable.ic_launcher_foreground)
+            .setSmallIcon(R.drawable.ic_stat_reminder)
             .setContentTitle("Remember: $word")
             .setContentText(translations)
             .setStyle(NotificationCompat.BigTextStyle().bigText(translations))

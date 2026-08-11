@@ -61,7 +61,7 @@ class WordRepository(
 
     suspend fun deleteWord(id: Long): Boolean = withContext(Dispatchers.IO) {
         try {
-            supabaseApi.deleteWord(id).isSuccessful
+            supabaseApi.deleteWord(idFilter = "eq.$id").isSuccessful
         } catch (e: Exception) {
             false
         }

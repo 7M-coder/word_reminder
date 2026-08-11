@@ -1,8 +1,6 @@
 package com.wordtranslator.app.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -40,13 +38,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.wordtranslator.app.ui.theme.Indigo
 import com.wordtranslator.app.ui.components.TranslationLines
-import com.wordtranslator.app.ui.theme.Teal
+import com.wordtranslator.app.ui.theme.Indigo
 import com.wordtranslator.app.ui.theme.Coral
 import com.wordtranslator.app.ui.theme.CoralContainer
 import com.wordtranslator.app.viewmodel.InputUiState
@@ -78,8 +73,6 @@ fun InputScreen(viewModel: WordViewModel) {
                 .padding(horizontal = 20.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
-            HeroHeader()
-
             OutlinedTextField(
                 value = word,
                 onValueChange = { word = it },
@@ -135,41 +128,6 @@ fun InputScreen(viewModel: WordViewModel) {
                 }
                 is InputUiState.Result -> ResultCard(current)
                 is InputUiState.Error -> ErrorCard(current.message)
-            }
-        }
-    }
-}
-
-@Composable
-private fun HeroHeader() {
-    val container = MaterialTheme.colorScheme.surface
-    Card(
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    Brush.linearGradient(
-                        colors = listOf(Indigo, Teal)
-                    )
-                )
-                .padding(horizontal = 24.dp, vertical = 28.dp)
-        ) {
-            Column {
-                Text(
-                    text = "Say it. Learn it. Keep it.",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = Color.White
-                )
-                Text(
-                    text = "Translate any word into meanings and save it for later.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.85f),
-                    modifier = Modifier.padding(top = 6.dp)
-                )
             }
         }
     }
